@@ -76,7 +76,8 @@ const buscarQuestoesVestibulares = async () => {
             q.id_questao AS id,
             q.id_categoria,
             q.id_vestibular,
-            q.ano,
+            q.tema,
+            q.link,
             c.nome AS categoria,
             v.nomev AS vestibular,
             q.pergunta,
@@ -89,10 +90,11 @@ const buscarQuestoesVestibulares = async () => {
             ON q.id_categoria = c.id_categoria
         INNER JOIN vestibulares v
             ON q.id_vestibular = v.id_vestibular
-        INNER JOIN alternativas a
+        LEFT JOIN alternativas a
             ON q.id_questao = a.id_questao
         ORDER BY q.id_questao DESC, a.id_alternativa ASC
     `);
+
     return result.rows;
 };
 
@@ -102,7 +104,8 @@ const buscarQuestaoPorId = async (idQuestao) => {
             q.id_questao AS id,
             q.id_categoria,
             q.id_vestibular,
-            q.ano,
+            q.tema,
+            q.link,
             c.nome AS categoria,
             v.nomev AS vestibular,
             q.pergunta,
@@ -115,7 +118,7 @@ const buscarQuestaoPorId = async (idQuestao) => {
             ON q.id_categoria = c.id_categoria
         INNER JOIN vestibulares v
             ON q.id_vestibular = v.id_vestibular
-        INNER JOIN alternativas a
+        LEFT JOIN alternativas a
             ON q.id_questao = a.id_questao
         WHERE q.id_questao = $1
         ORDER BY a.id_alternativa ASC

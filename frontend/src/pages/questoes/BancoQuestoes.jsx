@@ -51,7 +51,7 @@ function BancoQuestoes() {
         setCarregando(true);
         setErro("");
 
-        const response = await fetch(`${API_BASE}/questoes-vestibulares`);
+        const response = await fetch(`${API_BASE}/api/questoes-vestibulares`);
 
         if (!response.ok) {
           throw new Error(`Erro ao carregar questões: ${response.status}`);
