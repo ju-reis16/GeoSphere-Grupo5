@@ -60,7 +60,10 @@ const listarCategorias = async () => {
 
 const listarVestibulares = async () => {
     const result = await db.query(`
-        SELECT id_vestibular AS id, nomev AS nome, sigla
+        SELECT
+            id_vestibular AS id,
+            nomev AS nome,
+            sigla
         FROM vestibulares
         ORDER BY nomev ASC
     `);
@@ -82,9 +85,12 @@ const buscarQuestoesVestibulares = async () => {
             a.texto_alternativa,
             a.correta
         FROM questoes q
-        INNER JOIN categoria c ON q.id_categoria = c.id_categoria
-        INNER JOIN vestibulares v ON q.id_vestibular = v.id_vestibular
-        INNER JOIN alternativas a ON q.id_questao = a.id_questao
+        INNER JOIN categoria c
+            ON q.id_categoria = c.id_categoria
+        INNER JOIN vestibulares v
+            ON q.id_vestibular = v.id_vestibular
+        INNER JOIN alternativas a
+            ON q.id_questao = a.id_questao
         ORDER BY q.id_questao DESC, a.id_alternativa ASC
     `);
     return result.rows;
@@ -105,12 +111,16 @@ const buscarQuestaoPorId = async (idQuestao) => {
             a.texto_alternativa,
             a.correta
         FROM questoes q
-        INNER JOIN categoria c ON q.id_categoria = c.id_categoria
-        INNER JOIN vestibulares v ON q.id_vestibular = v.id_vestibular
-        INNER JOIN alternativas a ON q.id_questao = a.id_questao
+        INNER JOIN categoria c
+            ON q.id_categoria = c.id_categoria
+        INNER JOIN vestibulares v
+            ON q.id_vestibular = v.id_vestibular
+        INNER JOIN alternativas a
+            ON q.id_questao = a.id_questao
         WHERE q.id_questao = $1
         ORDER BY a.id_alternativa ASC
     `, [idQuestao]);
+
     return result.rows;
 };
 
