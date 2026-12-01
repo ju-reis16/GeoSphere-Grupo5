@@ -1,7 +1,7 @@
 const db = require('../config/database');
 
 const listar = async () => {
-    const result = await db.query(`SELECT * FROM questoes_vestibulares ORDER BY id DESC`);
+    const result = await db.query(`SELECT * FROM questoes_vestibulares ORDER BY pergunta ASC`);
     return result.rows;
 };
 
@@ -9,7 +9,7 @@ const buscarPorVestibular = async (vestibular) => {
     const result = await db.query(`
         SELECT * FROM questoes_vestibulares
         WHERE lower(vestibular) = lower($1)
-        ORDER BY id DESC
+        ORDER BY pergunta ASC
     `, [vestibular]);
     return result.rows;
 };
@@ -18,7 +18,7 @@ const buscarPorCategoria = async (categoria) => {
     const result = await db.query(`
         SELECT * FROM questoes_vestibulares
         WHERE lower(categoria) = lower($1)
-        ORDER BY id DESC
+        ORDER BY pergunta ASC
     `, [categoria]);
     return result.rows;
 };
@@ -27,7 +27,7 @@ const buscarPorPergunta = async (palavra) => {
     const result = await db.query(`
         SELECT * FROM questoes_vestibulares
         WHERE lower(pergunta) LIKE lower($1)
-        ORDER BY id DESC
+        ORDER BY pergunta ASC
     `, [`%${palavra}%`]);
     return result.rows;
 };
@@ -36,7 +36,7 @@ const buscarTemas = async (tema) => {
     const result = await db.query(`
         SELECT * FROM questoes_vestibulares
         WHERE lower(nomet) = lower($1)
-        ORDER BY id DESC
+        ORDER BY pergunta ASC
     `, [tema]);
     return result.rows;
 };
