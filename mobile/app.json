@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "GeoSphere",
+    "slug": "geosphere-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.geosphere.grupo5"
+    },
+    "android": {
+      "package": "com.geosphere.grupo5"
+    },
+    "plugins": []
+  }
+}
