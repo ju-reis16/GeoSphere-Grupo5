@@ -1,0 +1,26 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.js
+
+# Variáveis de ambiente e segredos (NUNCA versionar)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+!**/.env.example
+
+# Builds e caches
+dist/
+build/
+.expo/
+.vercel/
+*.tsbuildinfo
+
+# Logs e SO
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

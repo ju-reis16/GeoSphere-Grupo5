@@ -6,7 +6,9 @@ import Gabarito from "./Gabarito";
 
 import "./questao.css";
 
-const API_BASE = "http://localhost:3000";
+import { API_BASE_URL } from "../../services/api";
+
+const API_BASE = API_BASE_URL;
 
 function agruparQuestao(rows) {
   if (!rows || rows.length === 0) {
