@@ -1,10 +1,18 @@
 const { Pool } = require('pg');
 
-const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
+const isProduction =
+    process.env.NODE_ENV === 'production' ||
+    Boolean(process.env.VERCEL);
 
-const poolConfig = process.env.DATABASE_URL
+// Reconhece as variáveis cadastradas na Vercel
+const connectionString =
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.POSTGRES_URL_NON_POOLING;
+
+const poolConfig = connectionString
     ? {
-          connectionString: process.env.DATABASE_URL,
+          connectionString,
           ssl: { rejectUnauthorized: false },
           max: isProduction ? 5 : 10,
           idleTimeoutMillis: 30000,
@@ -16,9 +24,17 @@ const poolConfig = process.env.DATABASE_URL
           user: process.env.DB_USER,
           password: process.env.DB_PASSWORD,
           database: process.env.DB_NAME,
-          ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+          ssl: process.env.DB_SSL === 'true'
+              ? { rejectUnauthorized: false }
+              : false,
+          max: isProduction ? 5 : 10,
+          connectionTimeoutMillis: 10000,
       };
 
 const pool = new Pool(poolConfig);
+
+pool.on('error', (error) => {
+    console.error('Erro inesperado no pool PostgreSQL:', error);
+});
 
 module.exports = pool;
