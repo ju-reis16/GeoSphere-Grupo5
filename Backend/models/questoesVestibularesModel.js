@@ -68,20 +68,22 @@ INNER JOIN alternativas a ON q.id_questao    = a.id_questao;
 
 const buscarQuestaoPorId = async (idQuestao) => { 
     const result = await db.query(`
-       SELECT
-    q.id_questao AS id,
-    c.nome        AS categoria,
-    v.nomev       AS vestibular,
-    q.pergunta,
-    q.comentario,
-    a.texto_alternativa,
-    a.correta
-FROM questoes q
-INNER JOIN categoria    c ON q.id_categoria  = c.id_categoria
-INNER JOIN vestibulares v ON q.id_vestibular = v.id_vestibular
-INNER JOIN alternativas a ON q.id_questao    = a.id_questao
-        WHERE q.id_questao = $1
-    `, [idQuestao]);
+       select * from base_view where id = $1
+           `, [idQuestao]);
+
+//         SELECT
+//     q.id_questao AS id,
+//     c.nome        AS categoria,
+//     v.nomev       AS vestibular,
+//     q.pergunta,
+//     q.comentario,
+//     a.texto_alternativa,
+//     a.correta
+// FROM questoes q
+// INNER JOIN categoria    c ON q.id_categoria  = c.id_categoria
+// INNER JOIN vestibulares v ON q.id_vestibular = v.id_vestibular
+// INNER JOIN alternativas a ON q.id_questao    = a.id_questao
+//         WHERE q.id_questao = $1
     return result.rows;
 };
 
