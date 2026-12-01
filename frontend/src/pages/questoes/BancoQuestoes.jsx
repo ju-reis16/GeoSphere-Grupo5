@@ -4,8 +4,10 @@ import CardQuestao from "./CardQuestao";
 
 import "./bancoQuestoes.css";
 
+import { API_BASE_URL } from "../../services/api";
+
 // URL da API do backend
-const API_BASE = "http://localhost:3000";
+const API_BASE = API_BASE_URL;
 
 // Transforma as questões agrupadas por ID
 function agruparQuestoes(rows) {
