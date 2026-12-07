@@ -97,7 +97,7 @@ function BancoQuestoes() {
           <option>Tema</option>
           <option>Vestibulares</option>
           <option>Palavra</option>
-        
+       
         </select>
 
         <input
@@ -122,32 +122,3 @@ function BancoQuestoes() {
           <p>Nenhuma questão encontrada.</p>
         )}
       </div>
-
-      {/* FOOTER */}
-    </div>
-      <footer>
-        <div className="links">
-          <Link to="/sobre-nos">SOBRE NÓS</Link>
-          <Link to="/autores">AUTORES</Link>
-          <a href="https://mail.google.com/mail/u/3/#inbox?compose=new">
-            OUTRAS DÚVIDAS
-          </a>
-          <a href="https://canva.link/9r30t9izr15v7f1">
-            TUTORIAL DE USO
-          </a>
-          <a href="https://canva.link/kqlek4d59qiux5d">
-            MATERIAL AUXILIAR
-          </a>
-        </div>
-
-        <div className="contato">
-          <h3>let's be friends.</h3>
-          <p>Email Address:</p>
-          <p>geosphere@gmail.com</p>
-        </div>
-      </footer>
-      </>
-  );
-}
-
-export default BancoQuestoes;
