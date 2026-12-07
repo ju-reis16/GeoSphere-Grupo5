@@ -1,5 +1,5 @@
 import "./App.css";
-import { BrowserRouter, Routes, Route, NavLink, Navigate, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
 
 // Home
 import Home from "./pages/home/home";
@@ -16,6 +16,14 @@ import Login from "./routes/login";
 import PrivateRoute from "./routes/privateRoute";
 
 function AppLayout() {
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login", { replace: true });
+  }
+
   return (
     <div className="app-shell">
       <header className="navbar">
@@ -43,6 +51,21 @@ function AppLayout() {
           >
             Flashcards
           </NavLink>
+          <button
+            type="button"
+            onClick={handleLogout}
+            style={{
+              background: "transparent",
+              border: "1px solid rgba(255,255,255,0.4)",
+              color: "inherit",
+              padding: "6px 12px",
+              borderRadius: "8px",
+              cursor: "pointer",
+              fontWeight: 600,
+            }}
+          >
+            Sair
+          </button>
         </nav>
       </header>
 

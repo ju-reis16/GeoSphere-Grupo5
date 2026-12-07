@@ -2,6 +2,7 @@
 node_modules/
 venv/
 env/
+.env
 
 # Ignorar arquivos de configuração sensíveis e variáveis de ambiente
 .env

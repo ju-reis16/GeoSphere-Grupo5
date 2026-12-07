@@ -85,6 +85,7 @@ body{
 .input-busca::placeholder{
   color:rgba(255,255,255,.9);
 }
+
 /* ===========================
    CARDS
 =========================== */
@@ -182,83 +183,4 @@ body{
 
 .footer-card a:hover{
   text-decoration:underline;
-}
-
-/* ===========================
-   FOOTER
-=========================== */
-
-footer{
-  background:#6f478f;
-  color:white;
-  padding:50px 80px;
-  display:flex;
-  justify-content:space-between;
-  margin-top:50px;
-}
-
-.links{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.links a{
-  color:white;
-  text-decoration:none;
-  font-weight:600;
-}
-
-.links a:hover{
-  text-decoration:underline;
-}
-
-.contato h3{
-  margin-bottom:15px;
-}
-
-.contato p{
-  margin-bottom:5px;
-}
-
-/* ===========================
-   RESPONSIVO
-=========================== */
-
-@media(max-width:768px){
-
-  .container{
-    padding:16px 16px 32px;
-  }
-
-  .banco-questoes-page{
-    padding-top:16px;
-  }
-
-  .page-title{
-    font-size:38px;
-  }
-
-  .barra-pesquisa{
-    flex-direction:column;
-  }
-
-  .select-filtro{
-    width:100%;
-    height:65px;
-  }
-
-  .input-busca{
-    height:65px;
-  }
-
-  .grid-cards{
-    grid-template-columns:1fr;
-  }
-
-  footer{
-    flex-direction:column;
-    gap:30px;
-    padding:30px 20px;
-  }
 }
