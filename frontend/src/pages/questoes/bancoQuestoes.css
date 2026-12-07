@@ -37,3 +37,51 @@ body{
   font-size:14px;
   margin-bottom:25px;
 }
+
+/* ===========================
+   BARRA DE PESQUISA
+=========================== */
+
+.barra-pesquisa{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  width:100%;
+  margin-bottom:40px;
+}
+
+.barra-pesquisa h3{
+  color:#1f2430;
+  font-size:24px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.select-filtro{
+  width:220px;
+  height:50px;
+  border:none;
+  border-radius:8px;
+  padding:0 28px;
+  background:#a890bb;
+  color:white;
+  font-size:18px;
+  outline:none;
+  cursor:pointer;
+}
+
+.input-busca{
+  flex:1;
+  height:50px;
+  border:none;
+  border-radius:8px;
+  padding:0 28px;
+  background:#4f325c;
+  color:white;
+  font-size:18px;
+  outline:none;
+}
+
+.input-busca::placeholder{
+  color:rgba(255,255,255,.9);
+}
