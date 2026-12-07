@@ -1,4 +1,4 @@
-.container {
+container {
   min-height: 100vh;
 }
 
@@ -337,16 +337,99 @@ footer {
   color: #f2e292;
 }
 
+/* ===========================
+   RESPONSIVO (só celular)
+=========================== */
+
 @media (max-width: 768px) {
+  .hero {
+    padding: 10px 0;
+  }
+
+  .hero h3 {
+    font-size: 32px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  .hero > p {
+    display: block;
+  }
+
+  /* busca empilhada */
+  .busca {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .busca select {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  /* flex:none corrige o campo achatado (flex:1 em coluna ignorava a altura) */
+  .busca input {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+
   .cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 0;
   }
 
   .flashcard-container {
     height: 300px;
   }
 
+  .flashcard-front,
+  .flashcard-back {
+    -webkit-backface-visibility: hidden; /* flip no Safari/iPhone */
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .flashcard-front h3 {
+    font-size: 18px;
+  }
+
+  .flashcard-back p {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .tutorial {
+    margin: 0 0 24px;
+    padding: 20px;
+  }
+
   .tutorial-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  /* blocos da home (largura/padding fixos de desktop) */
+  .cards {
+    flex-direction: column;
+  }
+
+  .mapa {
+    padding: 60px 0;
+  }
+
+  .texto {
+    width: 92%;
+    padding: 24px;
+  }
+
+  .texto h2 {
+    font-size: 22px;
+  }
+
+  .texto p {
+    font-size: 15px;
   }
 }
