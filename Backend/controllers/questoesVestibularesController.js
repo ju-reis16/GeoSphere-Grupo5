@@ -199,28 +199,39 @@ const buscarFlashcards = async (req, res) => {
 
 const criarFlashcard = async (req, res) => {
     try {
-        const { id_categoria, pergunta, resposta } = req.body || {};
-        if (!id_categoria || Number.isNaN(Number(id_categoria))) {
-            return res.status(400).json({ message: 'Categoria inválida ou não informada.' });
+        const { id_tema, pergunta, resposta } = req.body || {};
+
+        if (!id_tema || Number.isNaN(Number(id_tema))) {
+            return res.status(400).json({
+                message: 'Tema inválido ou não informado.'
+            });
         }
+
         if (typeof pergunta !== 'string' || pergunta.trim().length < 3) {
-            return res.status(400).json({ message: 'A pergunta do flashcard deve ter pelo menos 3 caracteres.' });
+            return res.status(400).json({
+                message: 'A pergunta deve ter pelo menos 3 caracteres.'
+            });
         }
+
         if (typeof resposta !== 'string' || resposta.trim().length < 2) {
-            return res.status(400).json({ message: 'A resposta do flashcard deve ter pelo menos 2 caracteres.' });
+            return res.status(400).json({
+                message: 'A resposta deve ter pelo menos 2 caracteres.'
+            });
         }
 
         const criado = await model.criarFlashcard({
-            id_categoria: Number(id_categoria),
+            id_tema: Number(id_tema),
             pergunta,
-            resposta,
+            resposta
         });
+
         return res.status(201).json(criado);
+
     } catch (error) {
+        console.error("Erro ao criar flashcard:", error);
         return res.status(500).json({ message: error.message });
     }
 };
-
 const atualizarFlashcard = async (req, res) => {
     try {
         const id = Number(req.params.id);

@@ -41,15 +41,24 @@ export default function FlashcardsScreen() {
     }, [carregarFlashcards, flashcards.length])
   );
 
-  const filtrados = flashcards.filter((card) => {
-    const termo = busca.trim().toLowerCase();
-    if (!termo) return true;
-    return (
-      (card.pergunta || '').toLowerCase().includes(termo) ||
-      (card.resposta || '').toLowerCase().includes(termo) ||
-      (card.nome || '').toLowerCase().includes(termo)
-    );
-  });
+  const flashcardsFiltrados = flashcards.filter((card) => {
+    if (!filtro || !busca) return true;
+
+    const termo = busca.toLowerCase();
+
+    if (filtro === "categoria") {
+        return (card.categoria || "").toLowerCase().includes(termo);
+    }
+
+    if (filtro === "palavra") {
+        return (
+            (card.pergunta || "").toLowerCase().includes(termo) ||
+            (card.resposta || "").toLowerCase().includes(termo)
+        );
+    }
+
+    return true;
+});
 
   if (carregando && flashcards.length === 0) {
     return <LoadingView message="Carregando flashcards..." />;

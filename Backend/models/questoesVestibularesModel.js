@@ -207,50 +207,50 @@ const removerQuestao = async (idQuestao) => {
     return result.rowCount > 0;
 };
 
+
 const buscarFlashcards = async () => {
     const result = await db.query(`
         SELECT
             f.id_flashcard AS id,
             f.pergunta,
             f.resposta,
-            f.id_tema,
-            t.nomet AS tema,
-            t.id_categoria,
+            f.id_categoria,
             c.nome AS categoria
         FROM flashcards f
-        INNER JOIN temas t
-            ON f.id_tema = t.id_tema
         INNER JOIN categoria c
-            ON t.id_categoria = c.id_categoria
+            ON f.id_categoria = c.id_categoria
         ORDER BY f.id_flashcard DESC
     `);
 
     return result.rows;
 };
 
-const criarFlashcard = async ({ id_tema, pergunta, resposta }) => {
+
+
+const criarFlashcard = async ({ id_categoria, pergunta, resposta }) => {
     const result = await db.query(
-        `INSERT INTO flashcards (id_tema, pergunta, resposta)
+        `INSERT INTO flashcards (id_categoria, pergunta, resposta)
          VALUES ($1, $2, $3)
-         RETURNING id_flashcard AS id, id_tema, pergunta, resposta`,
-        [id_tema, pergunta.trim(), resposta.trim()]
+         RETURNING id_flashcard AS id, id_categoria, pergunta, resposta`,
+        [id_categoria, pergunta.trim(), resposta.trim()]
     );
 
     return result.rows[0];
 };
 
-const atualizarFlashcard = async (idFlashcard, { id_tema, pergunta, resposta }) => {
+
+const atualizarFlashcard = async (id, { id_categoria, pergunta, resposta }) => {
     const result = await db.query(
         `UPDATE flashcards
-         SET id_tema = $1,
+         SET id_categoria = $1,
              pergunta = $2,
              resposta = $3
          WHERE id_flashcard = $4
-         RETURNING id_flashcard AS id, id_tema, pergunta, resposta`,
-        [id_tema, pergunta.trim(), resposta.trim(), idFlashcard]
+         RETURNING id_flashcard AS id, id_categoria, pergunta, resposta`,
+        [id_categoria, pergunta.trim(), resposta.trim(), id]
     );
 
-    return result.rows[0] || null;
+    return result.rows[0];
 };
 
 const removerFlashcard = async (idFlashcard) => {

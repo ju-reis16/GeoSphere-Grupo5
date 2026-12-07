@@ -61,7 +61,7 @@ function Flashcards() {
     const termo = busca.toLowerCase();
 
     if (filtro === "categoria") {
-      return (card.nome || "").toLowerCase().includes(termo);
+      return (card.categoria || "").toLowerCase().includes(termo)
     }
 
     if (filtro === "palavra") {
@@ -154,16 +154,16 @@ function Flashcards() {
                   <div className="flashcard-front">
                     <span
                       className={`tag ${
-                        card.nome === "globalização"
+                        card.categoria?.toLowerCase() === "globalização"
                           ? "globalizacao"
-                          : card.nome === "geopolítica"
+                          : card.categoria?.toLowerCase() === "geopolítica"
                           ? "geopolitica"
-                          : card.nome === "imigração"
+                          : card.categoria?.toLowerCase() === "imigração"
                           ? "imigracao"
                           : "blocos"
                       }`}
                     >
-                      {card.nome}
+                      {card.categoria}
                     </span>
 
                     <h3>{card.pergunta}</h3>
