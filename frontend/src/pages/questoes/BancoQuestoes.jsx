@@ -4,8 +4,10 @@ import CardQuestao from "./CardQuestao";
 
 import "./bancoQuestoes.css";
 
+import { API_BASE_URL } from "../../services/api";
+
 // URL da API do backend
-const API_BASE = "http://localhost:3000";
+const API_BASE = API_BASE_URL;
 
 // Transforma as questões agrupadas por ID
 function agruparQuestoes(rows) {
@@ -49,7 +51,7 @@ function BancoQuestoes() {
         setCarregando(true);
         setErro("");
 
-        const response = await fetch(`${API_BASE}/questoes-vestibulares`);
+        const response = await fetch(`${API_BASE}/api/questoes-vestibulares`);
 
         if (!response.ok) {
           throw new Error(`Erro ao carregar questões: ${response.status}`);
@@ -95,6 +97,7 @@ function BancoQuestoes() {
           <option>Tema</option>
           <option>Vestibulares</option>
           <option>Palavra</option>
+        
         </select>
 
         <input

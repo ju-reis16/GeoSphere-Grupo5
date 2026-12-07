@@ -20,7 +20,7 @@ function auth(req, res, next) {
     // Verifica o token usando a chave secreta
     const decoded = jwt.verify(
       token,
-      process.env.JWT_SECRET
+      process.env.JWT_SECRET || "default_secret_key"
     );
 
     // dados do usuário decodificado 

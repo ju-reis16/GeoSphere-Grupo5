@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./flashcards.css";
 
+import { API_BASE_URL } from "../../services/api";
+
 // URL base da API backend
-const API_BASE = "http://localhost:3000";
+const API_BASE = API_BASE_URL;
 
 function Flashcards() {
   const [flashcards, setFlashcards] = useState([]);  // Lista completa 
