@@ -12,12 +12,6 @@ function Home() {
   return (
     <div className="home-wrapper">
 
-      <div className="logout-area">
-        <button className="btn-sair" onClick={handleLogout}>
-          Sair
-        </button>
-      </div>
-
       <div className="container">
         <h2><strong>Domine a Geografia para o vestibular</strong></h2>
         <p>Estude Geopolítica e Geografia Física com questões comentadas e conteúdo completo</p>
