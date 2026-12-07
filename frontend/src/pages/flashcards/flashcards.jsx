@@ -8,14 +8,14 @@ import { API_BASE_URL } from "../../services/api";
 const API_BASE = API_BASE_URL;
 
 function Flashcards() {
-  const [flashcards, setFlashcards] = useState([]);  // Lista completa 
+  const [flashcards, setFlashcards] = useState([]);  // Lista completa
   const [aberto, setAberto] = useState(null);         // Índice do card virado
   const [filtro, setFiltro] = useState("");            // ("categoria" ou "palavra")
   const [busca, setBusca] = useState("");              // Termo digitado na busca
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
-  // Busca os flashcards da API 
+  // Busca os flashcards da API
   useEffect(() => {
     fetch(`${API_BASE}/view-flashcards`)
       .then((res) => {
@@ -45,7 +45,7 @@ function Flashcards() {
       return card.nome.toLowerCase().includes(busca.toLowerCase());
     }
 
-    // Filtra por palavra-chave 
+    // Filtra por palavra-chave
     if (filtro === "palavra") {
       return (
         card.pergunta.toLowerCase().includes(busca.toLowerCase()) ||
@@ -120,7 +120,7 @@ function Flashcards() {
           <p>Carregando flashcards...</p>
         ) : flashcardsFiltrados.length > 0 ? (
           flashcardsFiltrados.map((card, index) => (
-            // Adiciona "flipped" 
+            // Adiciona "flipped"
 
             <div
               className={`flashcard-container ${aberto === index ? "flipped" : ""}`}
@@ -161,7 +161,7 @@ function Flashcards() {
     </div>
 
     <footer>
-    
+   
         <div className="links">
           <Link to="/sobre-nos">SOBRE NÓS</Link>
           <Link to="/autores">AUTORES</Link>
