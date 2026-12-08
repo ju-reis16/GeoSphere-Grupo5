@@ -232,34 +232,55 @@ const criarFlashcard = async (req, res) => {
         return res.status(500).json({ message: error.message });
     }
 };
+
 const atualizarFlashcard = async (req, res) => {
     try {
         const id = Number(req.params.id);
-        const { id_categoria, pergunta, resposta } = req.body || {};
+        const { id_tema, pergunta, resposta } = req.body || {};
+
         if (Number.isNaN(id)) {
-            return res.status(400).json({ message: 'ID do flashcard inválido.' });
+            return res.status(400).json({
+                message: 'ID do flashcard inválido.'
+            });
         }
-        if (!id_categoria || Number.isNaN(Number(id_categoria))) {
-            return res.status(400).json({ message: 'Categoria inválida.' });
+
+        if (!id_tema || Number.isNaN(Number(id_tema))) {
+            return res.status(400).json({
+                message: 'Tema inválido.'
+            });
         }
+
         if (typeof pergunta !== 'string' || pergunta.trim().length < 3) {
-            return res.status(400).json({ message: 'A pergunta deve ter pelo menos 3 caracteres.' });
+            return res.status(400).json({
+                message: 'A pergunta deve ter pelo menos 3 caracteres.'
+            });
         }
+
         if (typeof resposta !== 'string' || resposta.trim().length < 2) {
-            return res.status(400).json({ message: 'A resposta deve ter pelo menos 2 caracteres.' });
+            return res.status(400).json({
+                message: 'A resposta deve ter pelo menos 2 caracteres.'
+            });
         }
 
         const atualizado = await model.atualizarFlashcard(id, {
-            id_categoria: Number(id_categoria),
+            id_tema: Number(id_tema),
             pergunta,
-            resposta,
+            resposta
         });
+
         if (!atualizado) {
-            return res.status(404).json({ message: 'Flashcard não encontrado.' });
+            return res.status(404).json({
+                message: 'Flashcard não encontrado.'
+            });
         }
+
         return res.json(atualizado);
+
     } catch (error) {
-        return res.status(500).json({ message: error.message });
+        console.error("Erro ao atualizar flashcard:", error);
+        return res.status(500).json({
+            message: error.message
+        });
     }
 };
 
